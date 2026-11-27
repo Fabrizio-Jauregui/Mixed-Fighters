@@ -6,6 +6,8 @@ final float altoProporcionHitboxGolpe = 0.325;
 final float proporcionAnchoHitboxHacha = 0.75;
 final int duracionRetroceso = 120;
 final float distanciaRetroceso = 24;
+final int duracionCuadroAnimacionGolpe = 100;
+final int duracionAnimacionGolpe = 400;
 final float alturasJugadorParaDanioCaida = 3;
 final float pixelesPorPuntoDanioCaida = 48;
 
