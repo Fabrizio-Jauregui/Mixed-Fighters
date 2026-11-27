@@ -20,7 +20,7 @@ Sigue el flujo del programa desde el punto de entrada y luego elige una mecánic
 5. `D_Jugador.pde`: datos y acciones del personaje, incluyendo movimiento, combate, armas, vida y dibujo.
 6. `F_MotorFisico.pde`, `E_Plataforma.pde` y `G_CrearPlataformas.pde`: movimiento, colisiones y geometrías del escenario.
 7. `L_Combate.pde`: parámetros y resolución de golpes cuerpo a cuerpo.
-8. `M_Inventario.pde`, `J_Armas.pde`, `N_Proyectiles.pde`, `P_HachaArrojada.pde` y `K_Hud.pde`: tipos de armas, puntos de aparición, proyectiles e indicadores.
+8. `M_Inventario.pde`, `J_Armas.pde`, `N_Proyectiles.pde`, `P_HachaArrojada.pde`, `Q_Granada.pde` y `K_Hud.pde`: armas, proyectiles, explosiones e indicadores.
 9. `K_EscaleraMarinera.pde` y `H_Portales.pde`: zonas de escalada y teletransporte.
 10. `O_Historial.pde`: consulta y guarda resultados en MariaDB local.
 
@@ -40,19 +40,20 @@ Para entender una acción, síguela por todas las pestañas. Por ejemplo, un dis
 | `H_Portales.pde` | Teletransportes entre accesos. |
 | `J_Armas.pde` | Puntos de aparición, ciclos y recogida de armas. |
 | `K_EscaleraMarinera.pde` | Zona de interacción de la escalera central. |
-| `K_Hud.pde` | Dibujo de vida, armas y munición. |
+| `K_Hud.pde` | Dibujo de vida, armas, munición y recarga de granada. |
 | `L_Combate.pde` | Parámetros y resolución de golpes. |
-| `M_Inventario.pde` | Identificadores de armas y parámetros de munición/proyectil. |
+| `M_Inventario.pde` | Identificadores de armas y parámetros de munición, proyectiles y granada. |
 | `N_Proyectiles.pde` | Movimiento, colisión y eliminación de balas. |
 | `P_HachaArrojada.pde` | Vuelo, giro, colisiones y eliminación del hacha arrojada. |
+| `Q_Granada.pde` | Trayectoria parabólica, impacto, daño de área y destello de la granada. |
 | `O_Historial.pde` | Persistencia local de resultados mediante JDBC. |
 
 Processing combina las pestañas `.pde` del sketch al compilar. Las funciones pueden comunicarse entre pestañas porque forman parte del mismo programa.
 
 ## Controles actuales
 
-- Jugador 1: `A`/`D` mueve, `W` salta, `S` agacha, `1` golpea, `2` dispara y `3` arroja el hacha equipada.
-- Jugador 2: flechas izquierda/derecha mueven, arriba salta, abajo agacha, `N` golpea, `M` dispara y `,` arroja el hacha equipada.
+- Jugador 1: `A`/`D` mueve, `W` salta, `S` agacha, `1` golpea, `2` dispara, `3` arroja el hacha equipada y `4` lanza una granada.
+- Jugador 2: flechas izquierda/derecha mueven, arriba salta, abajo agacha, `N` golpea, `M` dispara, `,` arroja el hacha equipada y `.` lanza una granada.
 - `C` abre la pantalla de controles; `Enter` vuelve al menú inicial desde esa pantalla.
 - En la escalera central, arriba y abajo permiten subir y bajar.
 - `Enter` comienza desde el menú y vuelve al menú desde el resultado.
@@ -61,6 +62,8 @@ Processing combina las pestañas `.pde` del sketch al compilar. Las funciones pu
 El fusil dispara una bala por pulsación, igual que la pistola, y tiene más munición por cargador. La vida no se regenera. El HUD muestra la vida, las armas equipadas y la munición restante.
 
 El hacha arrojada se pierde hasta recoger otra, viaja horizontalmente, gira durante el vuelo y hace 20 puntos de daño al impactar con cualquier jugador. Desaparece al chocar con una plataforma o salir de pantalla. No se puede lanzar durante la escalada ni mientras el jugador está golpeando.
+
+Cada jugador empieza con una granada y puede volver a lanzarla 15 segundos después de usarla. La granada sigue un arco, explota al impactar con una plataforma o un jugador, y hace 20 puntos de daño dentro de un radio de dos alturas de jugador, también al lanzador. Si sale de pantalla sin impactar, desaparece sin explotar. El HUD muestra los segundos restantes de recarga en la tercera casilla.
 
 ## Recursos
 

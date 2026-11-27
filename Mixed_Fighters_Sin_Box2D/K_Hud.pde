@@ -41,23 +41,46 @@ void dibujarHUDJugador(PImage imagenHUD, float x, float y, float ancho, float al
     popStyle();
   }
 
-  dibujarIconoArma(obtenerSpriteArma(jugador.armaCuerpoACuerpo), x, y, escalaHUD, 133, 45);
-  dibujarIconoArma(obtenerSpriteArma(jugador.armaDeFuego), x, y, escalaHUD, 213, 45);
+  dibujarIconoArma(obtenerSpriteArma(jugador.armaCuerpoACuerpo), x, y, escalaHUD, 103, 45);
+  dibujarIconoArma(obtenerSpriteArma(jugador.armaDeFuego), x, y, escalaHUD, 183, 45);
+  dibujarEstadoGranada(x, y, escalaHUD, jugador);
   dibujarMunicion(jugador, x, y, escalaHUD);
 }
 
-void dibujarMunicion(Jugador jugador, float x, float y, float escalaHUD) {
-  float centroX = x + 249 * escalaHUD;
-  float centroY = y + 124 * escalaHUD;
+void dibujarEstadoGranada(float x, float y, float escalaHUD, Jugador jugador) {
+  int segundosRestantes = jugador.segundosRecargaGranada();
+  if (segundosRestantes <= 0) {
+    dibujarIconoArma(spriteGranada, x, y, escalaHUD, 263, 45);
+    return;
+  }
+
+  float centroX = x + 299 * escalaHUD;
+  float centroY = y + 81 * escalaHUD;
 
   pushStyle();
   rectMode(CENTER);
   noStroke();
   fill(0, 180);
-  rect(centroX, centroY, 42 * escalaHUD, 24 * escalaHUD, 5 * escalaHUD);
+  rect(centroX, centroY, 42 * escalaHUD, 30 * escalaHUD, 4 * escalaHUD);
   fill(255);
   textAlign(CENTER, CENTER);
-  textSize(16 * escalaHUD);
+  textSize(20 * escalaHUD);
+  text(segundosRestantes, centroX, centroY);
+  popStyle();
+}
+
+void dibujarMunicion(Jugador jugador, float x, float y, float escalaHUD) {
+  float centroX = x + 219 * escalaHUD;
+  float centroY = y + 125 * escalaHUD;
+
+  pushStyle();
+  rectMode(CENTER);
+  noStroke();
+  fill(0, 180);
+  rect(centroX, centroY, 38 * escalaHUD, 14 * escalaHUD, 3 * escalaHUD);
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(13 * escalaHUD);
   text(jugador.municionArma, centroX, centroY);
   popStyle();
 }

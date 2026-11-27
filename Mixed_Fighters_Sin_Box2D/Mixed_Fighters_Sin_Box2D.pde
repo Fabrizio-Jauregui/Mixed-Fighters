@@ -4,11 +4,13 @@ PImage mapa;
 PImage hudJugador1;
 PImage hudJugador2;
 PImage controls;
+PImage spriteGranada;
 
 ArrayList<Plataforma> plataformas;
 ArrayList<Armas> puntosArmas;
 ArrayList<Proyectil> proyectiles;
 ArrayList<HachaArrojada> hachasArrojadas;
+ArrayList<Granada> granadasArrojadas;
 PImage[] spritesArmas;
 
 EscaleraMarinera escaleraMarinera;
@@ -30,7 +32,9 @@ boolean teclaS = false;
 boolean teclaN = false;
 boolean tecla1 = false;
 boolean tecla3 = false;
+boolean tecla4 = false;
 boolean teclaComa = false;
+boolean teclaPunto = false;
 boolean flechaIzquierda = false;
 boolean flechaDerecha = false;
 boolean flechaArriba = false;
@@ -53,8 +57,9 @@ void setup() {
   mapa = loadImage("mapas/Rooftops.png");
   panCarga = loadImage("mapas/carga.png");
   controls = loadImage("mapas/controls.jpg");
-  hudJugador1 = loadImage("hud/inventario P1 con dos armas.png");
-  hudJugador2 = loadImage("hud/inventario P2 con dos armas.png");
+  hudJugador1 = loadImage("hud/inventario P1 con dos armas y granada.png");
+  hudJugador2 = loadImage("hud/inventario P2 con dos armas y granada.png");
+  spriteGranada = loadImage("armas/granada.png");
   panCarga.resize(width, height);
   mapa.resize(width, height);
   if (controls != null) {
@@ -76,6 +81,7 @@ void setup() {
   };
   proyectiles = new ArrayList<Proyectil>();
   hachasArrojadas = new ArrayList<HachaArrojada>();
+  granadasArrojadas = new ArrayList<Granada>();
 
   puntosArmas = new ArrayList<Armas>();
   puntosArmas.add(new Armas(width * 0.55, height * 0.195, 35, 10, spritesArmas));

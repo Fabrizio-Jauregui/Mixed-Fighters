@@ -37,6 +37,8 @@ class Jugador {
   int cuadroCaminar = 0;
   int ultimoCambioSprite = 0;
   int municionArma = capacidadMunicionPistola;
+  boolean granadaDisponible = true;
+  int momentoDisponibleGranada = 0;
   PImage spriteDisparoPistola;
   PImage spriteDisparoFusil;
   PImage spriteDisparoActual;
@@ -99,6 +101,8 @@ class Jugador {
     mirandoDerecha = true;
     cuadroCaminar = 0;
     municionArma = capacidadMunicionPistola;
+    granadaDisponible = true;
+    momentoDisponibleGranada = 0;
     spriteDisparoActual = null;
     inicioPoseDisparo = 0;
     mirandoDerechaAlDisparar = true;
@@ -216,6 +220,60 @@ class Jugador {
       ladoHitbox,
       spritesArmas[TIPO_HACHA]
       );
+  }
+
+  Granada lanzarGranada(PImage sprite) {
+    actualizarRecargaGranada();
+    if (!granadaDisponible || escalando || atacando) {
+      return null;
+    }
+
+    float anchoSprite = anchoSpriteGranada(sprite, alto);
+    float altoSprite = alto * proporcionAltoSpriteGranada;
+    float alcance = alto * alcanceGranadaEnAlturasJugador;
+    float componenteVelocidad = sqrt(alcance * gravedad / 2);
+    float direccion = mirandoDerecha ? 1 : -1;
+    float xSalida = posicion.x + direccion * (ancho/2 + anchoSprite/2 + margenSalidaGranada);
+    float ySalida = posicion.y - alto * 0.10;
+
+    granadaDisponible = false;
+    momentoDisponibleGranada = millis() + recargaGranada;
+
+    return new Granada(
+      xSalida,
+      ySalida,
+      direccion * componenteVelocidad,
+      -componenteVelocidad,
+      gravedad,
+      anchoSprite,
+      altoSprite,
+      alto,
+      sprite
+      );
+  }
+
+  void actualizarRecargaGranada() {
+    if (!granadaDisponible && millis() >= momentoDisponibleGranada) {
+      granadaDisponible = true;
+    }
+  }
+
+  int segundosRecargaGranada() {
+    actualizarRecargaGranada();
+    if (granadaDisponible) {
+      return 0;
+    }
+
+    return ceil((momentoDisponibleGranada - millis()) / 1000.0);
+  }
+
+  float anchoSpriteGranada(PImage sprite, float altoJugador) {
+    float altoSprite = altoJugador * proporcionAltoSpriteGranada;
+    if (sprite == null || sprite.height <= 0) {
+      return altoSprite;
+    }
+
+    return sprite.width * (altoSprite / sprite.height);
   }
 
   Proyectil disparar() {

@@ -22,6 +22,7 @@ void dibujarInicio() {
       inicioArmas = millis();
       proyectiles.clear();
       hachasArrojadas.clear();
+      granadasArrojadas.clear();
       for (Armas punto : puntosArmas) {
         punto.reiniciar();
       }
@@ -57,10 +58,12 @@ void ensenarControles() {
   String instrucciones =
     "JUGADOR 1\n" +
     "A / D mover   W saltar   S agacharse\n" +
-    "1 golpear   2 disparar   3 arrojar hacha\n\n" +
+    "1 golpear   2 disparar\n" +
+    "3 hacha   4 granada\n\n" +
     "JUGADOR 2\n" +
     "← / → mover   ↑ saltar   ↓ agacharse\n" +
-    "N golpear   M disparar   , arrojar hacha";
+    "N golpear   M disparar\n" +
+    ", hacha   . granada";
   text(instrucciones, width/2, height/2);
 
   textSize(height * 0.026);
@@ -91,6 +94,7 @@ void actualizarPartida() {
     jugador2.dibujar();
     actualizarProyectiles();
     actualizarHachasArrojadas();
+    actualizarGranadasArrojadas();
     resolverGolpes();
     actualizarPuntosArmas(jugador1, teclaS && !jugador1.escalando, jugador2, flechaAbajo && !jugador2.escalando);
 
@@ -152,6 +156,7 @@ void dibujarFin() {
       tecla2 = false;
       proyectiles.clear();
       hachasArrojadas.clear();
+      granadasArrojadas.clear();
 
       jugador1.reiniciar(width/4, height/8);
       jugador2.reiniciar(width/2, height/2);

@@ -17,6 +17,13 @@ final float multiplicadorVelocidadHachaArrojada = 1.5;
 final float proporcionLadoHitboxHachaArrojada = 1.0;
 final float velocidadRotacionHachaArrojada = 720;
 final float margenSalidaHachaArrojada = 1;
+final int danioGranada = 20;
+final int recargaGranada = 15000;
+final float alcanceGranadaEnAlturasJugador = 2;
+final float radioExplosionGranadaEnAlturasJugador = 2;
+final int duracionDestelloGranada = 150;
+final float proporcionAltoSpriteGranada = 0.5;
+final float margenSalidaGranada = 1;
 
 PImage obtenerSpriteArma(int tipoArma) {
   if (tipoArma < 0 || tipoArma >= spritesArmas.length) {

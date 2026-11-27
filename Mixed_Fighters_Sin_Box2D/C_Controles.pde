@@ -15,6 +15,10 @@ void keyPressed() {
     tecla3 = true;
     solicitarLanzamientoHacha(jugador1);
   }
+  if (key == '4' && !tecla4) {
+    tecla4 = true;
+    solicitarLanzamientoGranada(jugador1);
+  }
 
   if (keyCode == LEFT) flechaIzquierda = true;
   if (keyCode == RIGHT) flechaDerecha = true;
@@ -31,6 +35,10 @@ void keyPressed() {
   if (key == ',' && !teclaComa) {
     teclaComa = true;
     solicitarLanzamientoHacha(jugador2);
+  }
+  if (key == '.' && !teclaPunto) {
+    teclaPunto = true;
+    solicitarLanzamientoGranada(jugador2);
   }
 
   if ((key == 'c' || key == 'C') && !teclaCProcesada) {
@@ -84,7 +92,9 @@ void keyReleased() {
   if (key == 's' || key == 'S') teclaS = false;
   if ( key == '1') tecla1 = false;
   if (key == '3') tecla3 = false;
+  if (key == '4') tecla4 = false;
   if (key == ',') teclaComa = false;
+  if (key == '.') teclaPunto = false;
 
   if (keyCode == LEFT) flechaIzquierda = false;
   if (keyCode == RIGHT) flechaDerecha = false;
@@ -134,5 +144,16 @@ void solicitarLanzamientoHacha(Jugador jugador) {
   HachaArrojada hacha = jugador.lanzarHacha();
   if (hacha != null) {
     hachasArrojadas.add(hacha);
+  }
+}
+
+void solicitarLanzamientoGranada(Jugador jugador) {
+  if (estadoJuego != 1) {
+    return;
+  }
+
+  Granada granada = jugador.lanzarGranada(spriteGranada);
+  if (granada != null) {
+    granadasArrojadas.add(granada);
   }
 }
