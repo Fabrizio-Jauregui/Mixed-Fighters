@@ -1,8 +1,5 @@
 // Comprueba y aplica los teletransportes independientemente del dibujo de las plataformas.
 void actualizarTeletransporte(Jugador jugador, boolean moviendo) {
-  if (jugador.atacando) {
-    return;
-  }
 
   PVector posicion = jugador.posicion;
   boolean teletransportado = false;
