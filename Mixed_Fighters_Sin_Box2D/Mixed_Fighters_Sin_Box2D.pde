@@ -8,6 +8,7 @@ PImage controls;
 ArrayList<Plataforma> plataformas;
 ArrayList<Armas> puntosArmas;
 ArrayList<Proyectil> proyectiles;
+ArrayList<HachaArrojada> hachasArrojadas;
 PImage[] spritesArmas;
 
 EscaleraMarinera escaleraMarinera;
@@ -28,6 +29,8 @@ boolean teclaW = false;
 boolean teclaS = false;
 boolean teclaN = false;
 boolean tecla1 = false;
+boolean tecla3 = false;
+boolean teclaComa = false;
 boolean flechaIzquierda = false;
 boolean flechaDerecha = false;
 boolean flechaArriba = false;
@@ -72,6 +75,7 @@ void setup() {
     loadImage("armas/hacha.png")
   };
   proyectiles = new ArrayList<Proyectil>();
+  hachasArrojadas = new ArrayList<HachaArrojada>();
 
   puntosArmas = new ArrayList<Armas>();
   puntosArmas.add(new Armas(width * 0.55, height * 0.195, 35, 10, spritesArmas));

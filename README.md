@@ -20,11 +20,11 @@ Sigue el flujo del programa desde el punto de entrada y luego elige una mecánic
 5. `D_Jugador.pde`: datos y acciones del personaje, incluyendo movimiento, combate, armas, vida y dibujo.
 6. `F_MotorFisico.pde`, `E_Plataforma.pde` y `G_CrearPlataformas.pde`: movimiento, colisiones y geometrías del escenario.
 7. `L_Combate.pde`: parámetros y resolución de golpes cuerpo a cuerpo.
-8. `M_Inventario.pde`, `J_Armas.pde`, `N_Proyectiles.pde` y `K_Hud.pde`: tipos de armas, puntos de aparición, balas e indicadores.
+8. `M_Inventario.pde`, `J_Armas.pde`, `N_Proyectiles.pde`, `P_HachaArrojada.pde` y `K_Hud.pde`: tipos de armas, puntos de aparición, proyectiles e indicadores.
 9. `K_EscaleraMarinera.pde` y `H_Portales.pde`: zonas de escalada y teletransporte.
 10. `O_Historial.pde`: consulta y guarda resultados en MariaDB local.
 
-Para entender una acción, síguela por todas las pestañas. Por ejemplo, un disparo empieza en `C_Controles.pde`, pasa por `Jugador.disparar()` y continúa en `N_Proyectiles.pde`.
+Para entender una acción, síguela por todas las pestañas. Por ejemplo, un disparo empieza en `C_Controles.pde`, pasa por `Jugador.disparar()` y continúa en `N_Proyectiles.pde`. El hacha arrojada también parte de `C_Controles.pde`, pasa por `Jugador.lanzarHacha()` y se actualiza en `P_HachaArrojada.pde`.
 
 ## Pestañas y responsabilidades
 
@@ -44,20 +44,23 @@ Para entender una acción, síguela por todas las pestañas. Por ejemplo, un dis
 | `L_Combate.pde` | Parámetros y resolución de golpes. |
 | `M_Inventario.pde` | Identificadores de armas y parámetros de munición/proyectil. |
 | `N_Proyectiles.pde` | Movimiento, colisión y eliminación de balas. |
+| `P_HachaArrojada.pde` | Vuelo, giro, colisiones y eliminación del hacha arrojada. |
 | `O_Historial.pde` | Persistencia local de resultados mediante JDBC. |
 
 Processing combina las pestañas `.pde` del sketch al compilar. Las funciones pueden comunicarse entre pestañas porque forman parte del mismo programa.
 
 ## Controles actuales
 
-- Jugador 1: `A`/`D` mueve, `W` salta, `S` agacha, `1` golpea y `2` dispara.
-- Jugador 2: flechas izquierda/derecha mueven, arriba salta, abajo agacha, `N` golpea y `M` dispara.
+- Jugador 1: `A`/`D` mueve, `W` salta, `S` agacha, `1` golpea, `2` dispara y `3` arroja el hacha equipada.
+- Jugador 2: flechas izquierda/derecha mueven, arriba salta, abajo agacha, `N` golpea, `M` dispara y `,` arroja el hacha equipada.
 - `C` abre la pantalla de controles; `Enter` vuelve al menú inicial desde esa pantalla.
 - En la escalera central, arriba y abajo permiten subir y bajar.
 - `Enter` comienza desde el menú y vuelve al menú desde el resultado.
 - `P` muestra u oculta las plataformas de depuración; `H` muestra u oculta las hitboxes.
 
 El fusil dispara una bala por pulsación, igual que la pistola, y tiene más munición por cargador. La vida no se regenera. El HUD muestra la vida, las armas equipadas y la munición restante.
+
+El hacha arrojada se pierde hasta recoger otra, viaja horizontalmente, gira durante el vuelo y hace 20 puntos de daño al impactar con cualquier jugador. Desaparece al chocar con una plataforma o salir de pantalla. No se puede lanzar durante la escalada ni mientras el jugador está golpeando.
 
 ## Recursos
 

@@ -11,6 +11,10 @@ void keyPressed() {
     tecla1 = true;
     jugador1.golpear();
   }
+  if (key == '3' && !tecla3) {
+    tecla3 = true;
+    solicitarLanzamientoHacha(jugador1);
+  }
 
   if (keyCode == LEFT) flechaIzquierda = true;
   if (keyCode == RIGHT) flechaDerecha = true;
@@ -23,6 +27,10 @@ void keyPressed() {
   if ((key == 'm' || key == 'M') && !teclaM) {
     teclaM = true;
     solicitarDisparo(jugador2, flechaIzquierda, flechaDerecha);
+  }
+  if (key == ',' && !teclaComa) {
+    teclaComa = true;
+    solicitarLanzamientoHacha(jugador2);
   }
 
   if ((key == 'c' || key == 'C') && !teclaCProcesada) {
@@ -75,6 +83,8 @@ void keyReleased() {
   if (key == 'w' || key == 'W') teclaW = false;
   if (key == 's' || key == 'S') teclaS = false;
   if ( key == '1') tecla1 = false;
+  if (key == '3') tecla3 = false;
+  if (key == ',') teclaComa = false;
 
   if (keyCode == LEFT) flechaIzquierda = false;
   if (keyCode == RIGHT) flechaDerecha = false;
@@ -113,5 +123,16 @@ void solicitarDisparo(Jugador jugador, boolean izquierda, boolean derecha) {
   Proyectil nuevoProyectil = jugador.disparar();
   if (nuevoProyectil != null) {
     proyectiles.add(nuevoProyectil);
+  }
+}
+
+void solicitarLanzamientoHacha(Jugador jugador) {
+  if (estadoJuego != 1) {
+    return;
+  }
+
+  HachaArrojada hacha = jugador.lanzarHacha();
+  if (hacha != null) {
+    hachasArrojadas.add(hacha);
   }
 }

@@ -12,6 +12,11 @@ final int danioProyectil = 10;
 final int danioBalaFusil = danioProyectil / 2;
 final float tamanoBala = 6;
 final float velocidadBala = 18;
+final int danioHachaArrojada = 20;
+final float multiplicadorVelocidadHachaArrojada = 1.5;
+final float proporcionLadoHitboxHachaArrojada = 1.0;
+final float velocidadRotacionHachaArrojada = 720;
+final float margenSalidaHachaArrojada = 1;
 
 PImage obtenerSpriteArma(int tipoArma) {
   if (tipoArma < 0 || tipoArma >= spritesArmas.length) {

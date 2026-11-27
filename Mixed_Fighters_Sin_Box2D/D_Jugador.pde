@@ -195,6 +195,29 @@ class Jugador {
     }
   }
 
+  HachaArrojada lanzarHacha() {
+    if (armaCuerpoACuerpo != TIPO_HACHA || escalando || atacando) {
+      return null;
+    }
+
+    float direccion = mirandoDerecha ? 1 : -1;
+    float ladoHitbox = ancho * proporcionLadoHitboxHachaArrojada;
+    float distanciaSalida = ancho/2 + ladoHitbox/2 + margenSalidaHachaArrojada;
+    float xSalida = posicion.x + direccion * distanciaSalida;
+    float ySalida = posicion.y - alto * 0.10;
+    float velocidadHacha = velocidad * multiplicadorVelocidadHachaArrojada;
+
+    armaCuerpoACuerpo = TIPO_PUNOS;
+    return new HachaArrojada(
+      xSalida,
+      ySalida,
+      direccion,
+      velocidadHacha,
+      ladoHitbox,
+      spritesArmas[TIPO_HACHA]
+      );
+  }
+
   Proyectil disparar() {
     if (atacando || disparoActivo() || escalando || armaDeFuego == TIPO_SIN_ARMA_FUEGO || municionArma <= 0) {
       return null;
