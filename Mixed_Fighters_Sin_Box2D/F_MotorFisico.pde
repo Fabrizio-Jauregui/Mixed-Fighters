@@ -3,8 +3,9 @@ class MotorFisico {
   void actualizar(Jugador jugador, boolean moverIzquierda, boolean moverDerecha, boolean moverArriba, boolean moverAbajo, ArrayList<Plataforma> plataformas, EscaleraMarinera escalera) {
     float desplazamientoRetroceso = jugador.actualizarRetroceso();
     if (desplazamientoRetroceso != 0) {
+      float xAnterior = jugador.posicion.x;
       jugador.posicion.x += desplazamientoRetroceso;
-      resolverColisionHorizontal(jugador, plataformas, desplazamientoRetroceso);
+      resolverColisionHorizontal(jugador, plataformas, xAnterior);
     }
 
     boolean retrocesoActivo = jugador.retrocesoActivo;
@@ -44,17 +45,9 @@ class MotorFisico {
     }
 
     // 2. Movimiento horizontal y colisiones laterales con plataformas.
+    float xAnterior = jugador.posicion.x;
     jugador.posicion.x += jugador.velocidadActual.x;
-
-    for (Plataforma p : plataformas) {
-      if (colisiona(jugador, p)) {
-        if (jugador.velocidadActual.x > 0) {
-          jugador.posicion.x = p.x - p.ancho/2 - jugador.ancho/2;
-        } else if (jugador.velocidadActual.x < 0) {
-          jugador.posicion.x = p.x + p.ancho/2 + jugador.ancho/2;
-        }
-      }
-    }
+    resolverColisionHorizontal(jugador, plataformas, xAnterior);
 
     // 3. Movimiento vertical y colisiones con plataformas.
     actualizarMovimientoVertical(jugador, plataformas);
@@ -84,14 +77,22 @@ class MotorFisico {
     jugador.aceleracion.mult(0);
   }
 
-  void resolverColisionHorizontal(Jugador jugador, ArrayList<Plataforma> plataformas, float movimientoX) {
+  void resolverColisionHorizontal(Jugador jugador, ArrayList<Plataforma> plataformas, float xAnterior) {
+    float mitadAnchoJugador = jugador.ancho/2;
+
     for (Plataforma p : plataformas) {
-      if (colisiona(jugador, p)) {
-        if (movimientoX > 0) {
-          jugador.posicion.x = p.x - p.ancho/2 - jugador.ancho/2;
-        } else if (movimientoX < 0) {
-          jugador.posicion.x = p.x + p.ancho/2 + jugador.ancho/2;
-        }
+      if (!colisiona(jugador, p)) {
+        continue;
+      }
+
+      float bordeIzquierdo = p.x - p.ancho/2;
+      float bordeDerecho = p.x + p.ancho/2;
+
+      // Corrige solo si el jugador cruzó un costado de la plataforma.
+      if (xAnterior + mitadAnchoJugador <= bordeIzquierdo) {
+        jugador.posicion.x = bordeIzquierdo - mitadAnchoJugador;
+      } else if (xAnterior - mitadAnchoJugador >= bordeDerecho) {
+        jugador.posicion.x = bordeDerecho + mitadAnchoJugador;
       }
     }
   }
@@ -106,17 +107,9 @@ class MotorFisico {
     }
 
     jugador.velocidadActual.y = 0;
+    float xAnterior = jugador.posicion.x;
     jugador.posicion.x += jugador.velocidadActual.x;
-
-    for (Plataforma p : plataformas) {
-      if (colisiona(jugador, p)) {
-        if (jugador.velocidadActual.x > 0) {
-          jugador.posicion.x = p.x - p.ancho/2 - jugador.ancho/2;
-        } else if (jugador.velocidadActual.x < 0) {
-          jugador.posicion.x = p.x + p.ancho/2 + jugador.ancho/2;
-        }
-      }
-    }
+    resolverColisionHorizontal(jugador, plataformas, xAnterior);
 
     if (escalera.salioPorCostado(jugador)) {
       jugador.escalando = false;
